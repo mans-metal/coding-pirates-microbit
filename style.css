@@ -80,6 +80,7 @@ table.pins { border-collapse:collapse; width:100%; margin:8px 0; background:var(
   pre { break-inside:avoid; font-size:9.5pt; }
   .blockcards figure, .example, table.pins tr { break-inside:avoid; }
   .blockcards { gap:8px; }
+  .example img { max-height:200mm; }
   .steps li { margin-bottom:6px; }
   .legend { padding-left:18px; }
   .know { padding:0 10px; margin:8px 0; font-size:10pt; }

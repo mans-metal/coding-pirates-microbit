@@ -71,6 +71,8 @@ DA = {
     "pick random 1 to 6": "vælg tilfældig fra 1 til 6",
     "pick random 0 to 1": "vælg tilfældig fra 0 til 1",
     "pick random 0 to 4": "vælg tilfældig fra 0 til 4",
+    "pick random 1 to 2": "vælg tilfældig fra 1 til 2",
+    "pick random 1 to 3": "vælg tilfældig fra 1 til 3",
     "show leds": "vis LED'er",
     "set built-in speaker": "indstil indbygget højttaler",
     "create sprite at": "skab sprite på",
@@ -341,6 +343,22 @@ GAME_OVER = B("game", T("game over"))
 SPRITE_DELETE = B("game", {"drop": "sprite"}, T("delete"))
 
 
+# the guessing game: LED 1, 2, 3 are on pins 0, 1, 2
+def PICK(top): return SET_VAR("secret", val("math", "pick random 1 to %d" % top))
+def LIGHT_SECRET(n): return [IF(cond("logic", "secret = %d" % (i + 1)), WRITE("P%d" % i, 1)) for i in range(n)]
+def LEDS_OFF(n): return [WRITE("P%d" % i, 0) for i in range(n)]
+def MINI(button, if_one, if_two):
+    return ON_BUTTON(button, PICK(2),
+                     IF_ELSE(cond("logic", "secret = 1"), [WRITE("P0", 1), SHOW_ICON(if_one)],
+                             [WRITE("P1", 1), SHOW_ICON(if_two)]),
+                     PAUSE(1000), *LEDS_OFF(2), CLEAR)
+def ROUND(win, after=()):
+    return FOREVER(IF(cond("logic", "guess > 0"),
+                      SHOW_NUMBER(val("variables", "guess")), PAUSE(500), PICK(3), *LIGHT_SECRET(3),
+                      IF_ELSE(cond("logic", "guess = secret"), win, [SHOW_ICON("no")]),
+                      PAUSE(1000), *LEDS_OFF(3), *after, CLEAR, SET_VAR("guess", 0)))
+BLINK = [ON_BUTTON(btn, WRITE(pin, 1), PAUSE(500), WRITE(pin, 0)) for btn, pin in (("A", "P0"), ("B", "P1"))]
+
 SPECS = {
     # basic
     "on-start": [ON_START()],
@@ -419,6 +437,23 @@ SPECS = {
     "ex-sprite-bounce": [ON_START(SET_SPRITE), FOREVER(SPRITE_MOVE(1), SPRITE_BOUNCE, PAUSE(500))],
     "ex-sprite-catch": [ON_START(SET_SPRITE, SET_FOOD),
                         FOREVER(IF(cond("game", "sprite is touching food"), CHANGE_SCORE(1), SET_FOOD_X))],
+    "ex-guess-wires": BLINK,
+    "ex-guess-mystery": [ON_BUTTON("A", PICK(2), *LIGHT_SECRET(2), PAUSE(1000), *LEDS_OFF(2))],
+    "ex-guess-mini-a": [MINI("A", "yes", "no")],
+    "ex-guess-mini-b": [MINI("B", "no", "yes")],
+    "ex-guess-buttons": [ON_START(SET_VAR("guess", 0)),
+                         ON_BUTTON("A", SET_VAR("guess", 1)), ON_BUTTON("B", SET_VAR("guess", 2)),
+                         ON_BUTTON("A+B", SET_VAR("guess", 3))],
+    "ex-guess-show": [FOREVER(IF(cond("logic", "guess > 0"), SHOW_NUMBER(val("variables", "guess")),
+                                 PAUSE(500), CLEAR, SET_VAR("guess", 0)))],
+    "ex-guess-round": [ROUND([SHOW_ICON("yes")])],
+    "ex-guess-score-start": [ON_START(SET_VAR("guess", 0), SET_VAR("score", 0))],
+    "ex-guess-final": [ROUND([CHANGE_VAR("score", 1), SHOW_ICON("yes")],
+                             (SHOW_NUMBER(val("variables", "score")), PAUSE(1000)))],
+    "ex-guess-broken": [ON_BUTTON("A",
+                                  IF(cond("logic", J("pick random 1 to 2", " = 1")), WRITE("P0", 1)),
+                                  IF(cond("logic", J("pick random 1 to 2", " = 2")), WRITE("P1", 1)),
+                                  PAUSE(1000), *LEDS_OFF(2))],
 }
 
 

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gæt lyset</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<details class="lang">
+  <summary>Sprog: Dansk</summary>
+  <ul>
+    <li><a href="../en/guessing-game.html" hreflang="en" lang="en">English</a></li>
+    <li><a href="../da/guessing-game.html" hreflang="da" lang="da" aria-current="page">Dansk</a></li>
+  </ul>
+</details>
+
+<header class="hero">
+  <h1>Gæt <span>lyset</span></h1>
+  <p>Byg det trin for trin. Hvert trin gør noget, du kan se, og trin 3 er allerede et spil.</p>
+</header>
+
+<main>
+<section>
+  <h2>Hele spillet</h2>
+  <ol>
+    <li>Du gætter på et lys ved at trykke på <b>A</b>, <b>B</b> eller <b>A+B</b> (begge på én gang).</li>
+    <li>Micro:bit'en vælger tilfældigt et af de tre lys.</li>
+    <li>Det lys tænder. Er det det, du gættede på, ser du et flueben og får et point. Hvis ikke, ser du et kryds.</li>
+  </ol>
+  <table class="pins">
+    <thead>
+      <tr><th>Du trykker på</th><th>Gættets nummer</th><th>Lys</th><th>Pin</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A</td><td>1</td><td>grøn</td><td>0</td></tr>
+      <tr><td>B</td><td>2</td><td>rød</td><td>1</td></tr>
+      <tr><td>A+B</td><td>3</td><td>blå</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <p>Micro:bit'en skal huske tre ting: <b>secret</b> (hemmelig: det lys, den valgte), <b>guess</b> (gæt: det nummer, du valgte, hvor 0 betyder intet gæt endnu) og <b>score</b> (point). Du møder dem én ad gangen.</p>
+</section>
+<section>
+  <h2>Sæt det i</h2>
+  <p>Du skal bruge en micro:bit, breakout-boardet og tre LED-klodser med kabler. Tag strømmen fra, mens du sætter delene i. Start med grøn og rød. Blå kommer med i trin 4.</p>
+  <figure class="labelled narrow">
+    <img src="../images/breakout_board.webp" alt="Breakout-boardet set oppefra med numrene 1, 2 og 3 ved stikkene til pin 0, 1 og 2.">
+    <svg viewBox="0 0 800 800" aria-hidden="true">
+      <line x1="110" y1="420" x2="203" y2="500" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="110" y1="420" x2="203" y2="500" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="203" cy="500" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="3"/>
+      <line x1="225" y1="370" x2="227" y2="500" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="225" y1="370" x2="227" y2="500" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="227" cy="500" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="3"/>
+      <line x1="345" y1="420" x2="251" y2="500" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="345" y1="420" x2="251" y2="500" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="251" cy="500" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="3"/>
+      <circle cx="110" cy="420" r="26" fill="#fff" stroke="#1f2a44" stroke-width="5"/><text x="110" y="430" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2a44">1</text>
+      <circle cx="225" cy="370" r="26" fill="#fff" stroke="#1f2a44" stroke-width="5"/><text x="225" y="380" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2a44">2</text>
+      <circle cx="345" cy="420" r="26" fill="#fff" stroke="#1f2a44" stroke-width="5"/><text x="345" y="430" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2a44">3</text>
+    </svg>
+  </figure>
+  <ol class="legend">
+    <li><b>Grøn LED</b> i pin 0.</li>
+    <li><b>Rød LED</b> i pin 1.</li>
+    <li><b>Blå LED</b> i pin 2.</li>
+  </ol>
+  <p>Hver sort ledning skal sidde på den sorte række. Mere hjælp i <a href="light-led.html">Tænd en LED</a>.</p>
+</section>
+<section>
+  <h2>Hvor er blokkene?</h2>
+  <p>Lav en variabel ved at klikke på <b>Variabler (Variables)</b> og så på <b>Make a Variable...</b>, skrive navnet og klikke på OK.</p>
+  <p><b>vælg tilfældig</b> (pick random) ligger i <b>Matematik (Math)</b>. <b>hvis</b> (if) og sammenligningsblokkene ligger i <b>Logik (Logic)</b>. <b>digital skriv pin</b> (digital write pin) ligger i <b>Pins</b> under <b>Avanceret (Advanced)</b>. Se <a href="blocks.html">blokoversigten</a>.</p>
+</section>
+<section>
+  <h2>Trin 1: Fjernbetjening til lys</h2>
+  <figure class="example"><img src="../images/blocks/ex-guess-wires.da.svg" alt="To programmer: når der trykkes på knappen A, skriv 1 til pin P0, pause 500, skriv 0; når der trykkes på knappen B, det samme med pin P1"></figure>
+  <p><b>Du ser:</b> A får det grønne lys til at blinke, og B det røde. Ret fejl i ledningerne nu, før programmet bliver større.</p>
+</section>
+<section>
+  <h2>Trin 2: Det mystiske lys</h2>
+  <p>Slet blokkene fra trin 1. Lav en variabel, der hedder <b>secret</b>. Ret tallene i <b>vælg tilfældig</b> til 1 og 2.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-mystery.da.svg" alt="Programmet: når der trykkes på knappen A, sæt secret til vælg tilfældig fra 1 til 2; hvis secret er 1, skriv 1 til pin P0; hvis secret er 2, skriv 1 til pin P1; pause 1000; skriv 0 til begge pins"></figure>
+  <p><b>Du ser:</b> tryk på A, og et overraskende lys tænder. Kan du regne ud, hvilket der kommer næste gang?</p>
+  <p><b>vælg tilfældig</b> er som at slå med en terning: hver gang blokken kører, slår den igen. Så slå <b>én gang</b>, skriv resultatet ned i <b>secret</b>, og lad begge <b>hvis</b>-blokke læse det.</p>
+  <aside class="know">
+    <h3><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Hvad er en variabel?</h3>
+    <p>Tænk på en lille whiteboardtavle med et <b>navn</b> skrevet øverst, her <b>secret</b>. Der er plads til <b>én</b> ting.</p>
+    <p><b>sæt</b> visker tavlen ren og skriver noget nyt. At bruge variablen er at læse tavlen, og man visker ikke noget ud ved at læse. Du kan kigge så tit, du vil.</p>
+    <p>Spilleren kan ikke se <b>secret</b>, for programmet viser det aldrig. Mere i <a href="variables.html">Variabler</a>.</p>
+  </aside>
+</section>
+<section>
+  <h2>Trin 3: Dit første spil</h2>
+  <p>Nu gætter du først. <b>A</b> betyder "jeg siger grøn", og <b>B</b> betyder "jeg siger rød". Skift blokkene fra trin 2 ud med disse to.</p>
+  <p><b>ellers</b> (else) betyder: hvis secret er 1, så gør det øverste, ellers gør det nederste (se <a href="if-else.html">Hvis og ellers</a>).</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-mini-a.da.svg" alt="Programmet: når der trykkes på knappen A, sæt secret til vælg tilfældig fra 1 til 2; hvis secret er 1, tænd pin P0 og vis et flueben, ellers tænd pin P1 og vis et kryds; pause 1000, sluk lysene, ryd skærmen"></figure>
+  <figure class="example"><img src="../images/blocks/ex-guess-mini-b.da.svg" alt="Programmet: når der trykkes på knappen B, det samme, men krydset hører til pin P0 og fluebenet til pin P1"></figure>
+  <p><b>Du har lavet et spil!</b> Spil 10 runder, og tæl dine flueben.</p>
+</section>
+<section>
+  <h2>Trin 4a: Tre knapper</h2>
+  <p>Det ville være træls at bygge de samme blokke en tredje gang. I stedet skriver hver knap bare dit valg ned, og ét sted spiller runden.</p>
+  <p>Slet blokkene fra trin 3. Lav en variabel, der hedder <b>guess</b>.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-buttons.da.svg" alt="Fire programmer: når programmet starter, sæt guess til 0; når der trykkes på knappen A, sæt guess til 1; på knappen B, sæt guess til 2; på knappen A+B, sæt guess til 3"></figure>
+  <figure class="example"><img src="../images/blocks/ex-guess-show.da.svg" alt="Programmet: for altid, hvis guess er større end 0, vis nummer guess, pause 500, ryd skærmen, sæt guess til 0"></figure>
+  <p><b>Du ser:</b> A viser 1, B viser 2, og begge på én gang viser 3. <b>for altid</b> (forever) spørger hele tiden: har nogen gættet?</p>
+  <aside class="know">
+    <h3><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Hvorfor sætte guess tilbage til 0?</h3>
+    <p>0 betyder "venter". Uden den sidste blok husker <b>guess</b> stadig dit gamle valg, så <b>for altid</b> ville køre rundt og rundt helt af sig selv.</p>
+  </aside>
+</section>
+<section>
+  <h2>Trin 4b: Hele runden</h2>
+  <p>Sæt det blå lys i. Sæt de nye blokke ind i din <b>for altid</b>, mellem <b>pause</b> og <b>ryd skærmen</b>. Denne gang går <b>vælg tilfældig</b> fra 1 til 3.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-round.da.svg" alt="Programmet: for altid, hvis guess er større end 0: vis guess, pause, sæt secret til vælg tilfældig fra 1 til 3, tænd den LED, hvis guess er lig med secret, vis et flueben, ellers et kryds; pause, sluk lysene, ryd skærmen, sæt guess til 0"></figure>
+  <p><b>Du ser:</b> dit nummer, så et lys og så et flueben eller et kryds.</p>
+</section>
+<section>
+  <h2>Trin 5: Tæl point</h2>
+  <p>Lav en variabel, der hedder <b>score</b>. Sæt den til 0 ved start, læg 1 til, når du vinder, og vis den efter hver runde.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-score-start.da.svg" alt="Programmet: når programmet starter, sæt guess til 0 og sæt score til 0"></figure>
+  <figure class="example"><img src="../images/blocks/ex-guess-final.da.svg" alt="Det færdige for altid-program: som i trin 4b, med ændr score af 1 før fluebenet, og vis nummer score og pause efter at lysene er slukket"></figure>
+  <p><b>Du ser:</b> dine point stiger. <b>ændr score af 1</b> læser <b>score</b>, lægger 1 til og skriver det nye tal.</p>
+  <aside class="know">
+    <h3><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Er det retfærdigt?</h3>
+    <p>Med to lys bør du vinde cirka 1 runde ud af 2. Med tre cirka 1 ud af 3. Tilfældet har ingen hukommelse: det samme lys kan komme tre gange i træk.</p>
+  </aside>
+</section>
+<section>
+  <h2>Prøv det her</h2>
+  <ol>
+    <li>Spil 15 runder af hele spillet, og tæl, hvor mange du vinder. Du får ofte omkring 5, men det skifter fra spil til spil.</li>
+    <li>Gæt altid på A. Vinder du sjældnere? Hvorfor eller hvorfor ikke?</li>
+    <li>Få alle tre lys til at blinke før svaret, så det bliver spændende.</li>
+    <li>Først til 5 point vinder: vis et hjerte, og sæt scoren tilbage til 0.</li>
+    <li>Vis kun scoren, når du ryster micro:bit'en.</li>
+    <li>Sværere: spil en melodi, når du vinder. Lyd bruger pin 0, så flyt først den grønne LED til pin 8, og ret pinnen i dine blokke.</li>
+  </ol>
+</section>
+<section>
+  <h2>Typiske fejl</h2>
+  <ul>
+    <li><b>Et lys tænder aldrig.</b> Pinnen i blokken skal passe med den pin, du har sat kablet i. Trin 1 er en hurtig test.</li>
+    <li><b>Ofte tænder der slet intet lys.</b> Tjek tallene i <b>vælg tilfældig</b>: 1 til 2 med to lys, 1 til 3 med tre.</li>
+    <li><b>Lysene går i kludder i trin 3.</b> Vent, til de er slukket, før du trykker igen.</li>
+    <li><b>Det kører af sig selv.</b> <b>sæt guess til 0</b> mangler til sidst, eller den ligger uden for <b>hvis</b>.</li>
+    <li><b>Et lys bliver ved med at lyse.</b> Der mangler en <b>digital skriv pin</b> til 0 for den pin.</li>
+    <li><b>A+B tæller som A eller B.</b> Tryk på begge i samme øjeblik, og slip dem samtidig.</li>
+  </ul>
+</section>
+<section>
+  <h2>Koden skrevet som tekst</h2>
+  <p>Midten af spillet: tjekket til sidst i en runde.</p>
+  <pre>JavaScript:  if (guess == secret) {
+                 score += 1
+                 basic.showIcon(IconNames.Yes)
+             } else {
+                 basic.showIcon(IconNames.No)
+             }
+
+Python:      if guess == secret:
+                 score += 1
+                 basic.show_icon(IconNames.YES)
+             else:
+                 basic.show_icon(IconNames.NO)</pre>
+</section>
+<section>
+  <h2>V1 og V2</h2>
+  <p>Spillet er det samme på begge.</p>
+</section>
+<section class="teacher">
+  <h2>Lærernoter: lektionsplan</h2>
+  <ul>
+    <li><b>Tid:</b> cirka 90 minutter, to og to. Trin 3 er et helt spil, så det er et godt sted at stoppe for dem, der har brug for mere tid.</li>
+    <li><b>Det lærer de:</b> variabler, tilfældige tal, hvis og ellers, sammenligning og chance.</li>
+    <li><b>Start (5 min):</b> spil det uden computere. Skriv <b>secret</b>, <b>guess</b> og <b>score</b> på tre stykker papir eller små whiteboards. Skriv en hemmelig farve, og vend den om, før de gætter. Spørg så: hvad skulle vi huske?</li>
+    <li><b>Trin 1 (10 min):</b> begge lys skal blinke, før nogen går videre.</li>
+    <li><b>Trin 2 (15 min):</b> start med den ødelagte version nedenfor.</li>
+    <li><b>Trin 3 (15 min):</b> lad dem spille og bytte spiller.</li>
+    <li><b>Trin 4a og 4b (30 min):</b> byt om på, hvem der har musen, ved hvert trin.</li>
+    <li><b>Trin 5 og snak (15 min):</b> læg alles sejre og runder sammen. Med mange runder kommer andelen af sejre som regel tæt på 1 ud af 3.</li>
+    <li><b>Tjek forståelsen:</b> Hvad bruges <b>secret</b> til? Hvad sker der uden <b>sæt guess til 0</b>? Kan det samme lys vinde to gange i træk?</li>
+    <li><b>Blokke:</b> billederne er forenklede tegninger. Byg spillet én gang i MakeCode før timen.</li>
+  </ul>
+  <h3>Den ødelagte version (til trin 2)</h3>
+  <p>Lad dem bygge den her, før de møder <b>secret</b>. Den ser fornuftig ud, men den er forkert med vilje.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-broken.da.svg" alt="Et ødelagt program: når der trykkes på knappen A, hvis vælg tilfældig fra 1 til 2 er lig med 1, skriv 1 til pin P0; hvis vælg tilfældig fra 1 til 2 er lig med 2, skriv 1 til pin P1; pause 1000; skriv 0 til begge pins"></figure>
+  <p>Bed dem trykke mange gange på A. Nogle gange tænder begge lys, andre gange ingen (cirka 1 tryk ud af 4 til hver). Spørg hvorfor. Hver <b>vælg tilfældig</b> slår igen, så de to spørgsmål handler om forskellige tal. Løsningen er at slå én gang, gemme tallet og læse det to gange.</p>
+</section>
+<nav class="seealso" aria-label="Se også"><b>Se også:</b> <a href="light-led.html">Tænd en LED</a> &middot; <a href="variables.html">Variabler</a> &middot; <a href="if-else.html">Hvis og ellers</a></nav>
+
+<p class="back"><a href="index.html#lessons">&larr; Tilbage til lektionerne</a></p>
+
+</main>
+
+<footer>Kod online på <a href="https://makecode.microbit.org">makecode.microbit.org</a></footer>
+</body>
+</html>

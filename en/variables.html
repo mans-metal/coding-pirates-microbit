@@ -26,21 +26,22 @@
 <main>
 <section>
   <h2>What it is</h2>
-  <p>A <b>variable</b> is a labelled box that holds one thing, like a number. You give the box a name, such as <b>score</b>, and put a value in it. Later you can look in the box, or put in a new value.</p>
+  <p>A <b>variable</b> is like a small whiteboard with a <b>name</b> written at the top, such as <b>score</b>. It has room for <b>one</b> thing, like a number. You can write on it, read it as often as you like (reading does not wipe it), or wipe it and write something new.</p>
+  <p>It is called a variable because what is on it can vary, just as your age is always "your age" but the number changes.</p>
   <p>This is how your micro:bit remembers things while the program runs.</p>
 </section>
 <section>
   <h2>The blocks</h2>
   <p>Click <b>Variables</b>, then <b>Make a Variable...</b>, type a name and click OK. Your blocks appear below it.</p>
   <div class="blockcards">
-    <figure><img src="../images/blocks/set-variable.en.svg" alt="The block: set score to 0"><figcaption><b>set score to 0</b>: Puts a value in the box. It replaces what was there.</figcaption></figure>
-    <figure><img src="../images/blocks/change-variable.en.svg" alt="The block: change score by 1"><figcaption><b>change score by 1</b>: Adds to what is in the box. Use a minus number to take away.</figcaption></figure>
-    <figure><img src="../images/blocks/variable.en.svg" alt="The block: score"><figcaption><b>score</b>: Gives you the value in the box. Drag it into any block that takes a value.</figcaption></figure>
+    <figure><img src="../images/blocks/set-variable.en.svg" alt="The block: set score to 0"><figcaption><b>set score to 0</b>: Wipes the board and writes a new value.</figcaption></figure>
+    <figure><img src="../images/blocks/change-variable.en.svg" alt="The block: change score by 1"><figcaption><b>change score by 1</b>: Reads the number, adds to it and writes the answer. Use a minus number to take away.</figcaption></figure>
+    <figure><img src="../images/blocks/variable.en.svg" alt="The block: score"><figcaption><b>score</b>: Reads what is on the board. Drag it into any block that takes a value.</figcaption></figure>
     <figure><img src="../images/blocks/pick-random.en.svg" alt="The block: pick random 0 to 10"><figcaption><b>pick random 0 to 10</b>: A number chosen by luck (in the Math group). Both ends can come up, so 0 to 10 can give 0 or 10. Great for dice.</figcaption></figure>
   </div>
   <aside class="know">
     <h3><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Set or change?</h3>
-    <p><b>set</b> puts in a new value and forgets the old one. <b>change</b> adds to the old one. If the box holds 12, setting it to 5 gives 5, and changing it by 5 gives 17.</p>
+    <p><b>set</b> puts in a new value and forgets the old one. <b>change</b> adds to the old one. If the board says 12, setting it to 5 gives 5, and changing it by 5 gives 17.</p>
   </aside>
 </section>
 <section>
@@ -63,7 +64,7 @@
   <ul>
     <li><b>It shows the word "score".</b> You used <b>show string</b> with the word typed in. Drag the <b>score</b> block into <b>show number</b> instead.</li>
     <li><b>The score jumps to the wrong number.</b> You used <b>set</b> where you wanted <b>change</b>.</li>
-    <li><b>Two boxes with almost the same name.</b> "score" and "Score" are different variables.</li>
+    <li><b>Two boards with almost the same name.</b> "score" and "Score" are different variables.</li>
   </ul>
 </section>
 <section>

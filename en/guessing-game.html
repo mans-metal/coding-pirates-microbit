@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the light</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<details class="lang">
+  <summary>Language: English</summary>
+  <ul>
+    <li><a href="../en/guessing-game.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+    <li><a href="../da/guessing-game.html" hreflang="da" lang="da">Dansk</a></li>
+  </ul>
+</details>
+
+<header class="hero">
+  <h1>Guess the <span>light</span></h1>
+  <p>Build it in stages. Every stage does something you can see, and stage 3 is already a game.</p>
+</header>
+
+<main>
+<section>
+  <h2>The full game</h2>
+  <ol>
+    <li>You guess a light by pressing <b>A</b>, <b>B</b>, or <b>A+B</b> (both together).</li>
+    <li>The micro:bit picks one of the three lights by chance.</li>
+    <li>That light switches on. If it is the one you guessed, you see a tick and get a point. If not, you see a cross.</li>
+  </ol>
+  <table class="pins">
+    <thead>
+      <tr><th>You press</th><th>Guess number</th><th>Light</th><th>Pin</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A</td><td>1</td><td>green</td><td>0</td></tr>
+      <tr><td>B</td><td>2</td><td>red</td><td>1</td></tr>
+      <tr><td>A+B</td><td>3</td><td>blue</td><td>2</td></tr>
+    </tbody>
+  </table>
+  <p>The micro:bit has to remember three things: <b>secret</b> (the light it picked), <b>guess</b> (the number you chose, where 0 means no guess yet) and <b>score</b>. You meet them one at a time.</p>
+</section>
+<section>
+  <h2>Plug it in</h2>
+  <p>You need a micro:bit, the breakout board and three LED bricks with their cables. Take the power off while you plug in. Start with green and red. Blue joins in at stage 4.</p>
+  <figure class="labelled narrow">
+    <img src="../images/breakout_board.webp" alt="The breakout board seen from above, with numbers 1, 2 and 3 marking the plugs for pins 0, 1 and 2.">
+    <svg viewBox="0 0 800 800" aria-hidden="true">
+      <line x1="110" y1="420" x2="203" y2="500" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="110" y1="420" x2="203" y2="500" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="203" cy="500" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="3"/>
+      <line x1="225" y1="370" x2="227" y2="500" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="225" y1="370" x2="227" y2="500" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="227" cy="500" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="3"/>
+      <line x1="345" y1="420" x2="251" y2="500" stroke="#fff" stroke-width="9" stroke-linecap="round"/><line x1="345" y1="420" x2="251" y2="500" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><circle cx="251" cy="500" r="7" fill="#ff4d4d" stroke="#fff" stroke-width="3"/>
+      <circle cx="110" cy="420" r="26" fill="#fff" stroke="#1f2a44" stroke-width="5"/><text x="110" y="430" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2a44">1</text>
+      <circle cx="225" cy="370" r="26" fill="#fff" stroke="#1f2a44" stroke-width="5"/><text x="225" y="380" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2a44">2</text>
+      <circle cx="345" cy="420" r="26" fill="#fff" stroke="#1f2a44" stroke-width="5"/><text x="345" y="430" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2a44">3</text>
+    </svg>
+  </figure>
+  <ol class="legend">
+    <li><b>Green LED</b> on pin 0.</li>
+    <li><b>Red LED</b> on pin 1.</li>
+    <li><b>Blue LED</b> on pin 2.</li>
+  </ol>
+  <p>Each black wire goes on the black row. More help in <a href="light-led.html">Light an LED</a>.</p>
+</section>
+<section>
+  <h2>Where are the blocks?</h2>
+  <p>To make a variable, click <b>Variables</b>, then <b>Make a Variable...</b>, type its name and click OK.</p>
+  <p><b>pick random</b> is in <b>Math</b>. <b>if</b> and the compare blocks are in <b>Logic</b>. <b>digital write pin</b> is in <b>Pins</b>, under <b>Advanced</b>. See the <a href="blocks.html">block cheat sheet</a>.</p>
+</section>
+<section>
+  <h2>Stage 1: Light remote</h2>
+  <figure class="example"><img src="../images/blocks/ex-guess-wires.en.svg" alt="Two programs: on button A pressed, write 1 to pin P0, pause 500, write 0; on button B pressed, the same with pin P1"></figure>
+  <p><b>You see:</b> A blinks the green light and B blinks the red one. Fix any wiring now, before the program gets bigger.</p>
+</section>
+<section>
+  <h2>Stage 2: Mystery light</h2>
+  <p>Delete the stage 1 blocks. Make a variable called <b>secret</b>. In <b>pick random</b>, change the numbers to 1 and 2.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-mystery.en.svg" alt="The program: on button A pressed, set secret to pick random 1 to 2; if secret is 1 write 1 to pin P0; if secret is 2 write 1 to pin P1; pause 1000; write 0 to both pins"></figure>
+  <p><b>You see:</b> press A, and a surprise light comes on. Can you tell which is next?</p>
+  <p><b>pick random</b> is like rolling a die: every time the block runs, it rolls again. So roll <b>once</b>, write the result down in <b>secret</b>, and let both <b>if</b> blocks read it.</p>
+  <aside class="know">
+    <h3><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> What is a variable?</h3>
+    <p>Think of a small whiteboard with a <b>name</b> written at the top, here <b>secret</b>. It has room for <b>one</b> thing.</p>
+    <p><b>set</b> wipes it and writes something new. Using the variable means reading the board, and reading does not wipe it. You can look as often as you like.</p>
+    <p>The player cannot see <b>secret</b>, because the program never shows it. More in <a href="variables.html">Variables</a>.</p>
+  </aside>
+</section>
+<section>
+  <h2>Stage 3: Your first game</h2>
+  <p>Now you guess first. <b>A</b> means "I say green" and <b>B</b> means "I say red". Replace your stage 2 blocks with these two.</p>
+  <p><b>else</b> means "otherwise": if secret is 1 do the top part, otherwise do the bottom part (see <a href="if-else.html">If and else</a>).</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-mini-a.en.svg" alt="The program: on button A pressed, set secret to pick random 1 to 2; if secret is 1 light pin P0 and show a tick, else light pin P1 and show a cross; pause 1000, lights off, clear screen"></figure>
+  <figure class="example"><img src="../images/blocks/ex-guess-mini-b.en.svg" alt="The program: on button B pressed, the same, but the cross goes with pin P0 and the tick with pin P1"></figure>
+  <p><b>You made a game!</b> Play 10 rounds and count your ticks.</p>
+</section>
+<section>
+  <h2>Stage 4a: Three buttons</h2>
+  <p>Building the same blocks a third time would be a chore. Instead, each button only writes down your choice, and one place plays the round.</p>
+  <p>Delete the stage 3 blocks. Make a variable called <b>guess</b>.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-buttons.en.svg" alt="Four programs: on start, set guess to 0; on button A pressed set guess to 1; on button B pressed set guess to 2; on button A+B pressed set guess to 3"></figure>
+  <figure class="example"><img src="../images/blocks/ex-guess-show.en.svg" alt="The program: forever, if guess is more than 0, show number guess, pause 500, clear screen, set guess to 0"></figure>
+  <p><b>You see:</b> A shows 1, B shows 2, and both together show 3. <b>forever</b> keeps asking: has someone guessed?</p>
+  <aside class="know">
+    <h3><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Why set guess back to 0?</h3>
+    <p>0 means "waiting". Without that last block, <b>guess</b> still holds your old choice, so <b>forever</b> would go round and round by itself.</p>
+  </aside>
+</section>
+<section>
+  <h2>Stage 4b: The full round</h2>
+  <p>Plug in the blue light. Add the new blocks to your <b>forever</b>, between <b>pause</b> and <b>clear screen</b>. This time <b>pick random</b> goes from 1 to 3.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-round.en.svg" alt="The program: forever, if guess is more than 0: show guess, pause, set secret to pick random 1 to 3, light that LED, if guess equals secret show a tick, else a cross; pause, lights off, clear screen, set guess to 0"></figure>
+  <p><b>You see:</b> your number, then a light, then a tick or a cross.</p>
+</section>
+<section>
+  <h2>Stage 5: Keep score</h2>
+  <p>Make a variable called <b>score</b>. Set it to 0 at the start, add 1 when you win, and show it after each round.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-score-start.en.svg" alt="The program: on start, set guess to 0 and set score to 0"></figure>
+  <figure class="example"><img src="../images/blocks/ex-guess-final.en.svg" alt="The finished forever program: as in stage 4b, with change score by 1 before the tick, and show number score and pause after the lights go off"></figure>
+  <p><b>You see:</b> your points go up. <b>change score by 1</b> reads <b>score</b>, adds 1 and writes the new number.</p>
+  <aside class="know">
+    <h3><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Is it fair?</h3>
+    <p>With two lights you should win about 1 round in 2. With three, about 1 in 3. Chance has no memory: the same light can come up three times in a row.</p>
+  </aside>
+</section>
+<section>
+  <h2>Try this</h2>
+  <ol>
+    <li>Play 15 rounds of the full game and count your wins. You will often get near 5, but it changes from game to game.</li>
+    <li>Always guess A. Do you win less often? Why, or why not?</li>
+    <li>Make all three lights flash before the answer, to build suspense.</li>
+    <li>First to 5 points wins: show a heart and set the score back to 0.</li>
+    <li>Show the score only when you shake the micro:bit.</li>
+    <li>Harder: play a tune when you win. Sound uses pin 0, so first move the green LED to pin 8 and change the pin in your blocks.</li>
+  </ol>
+</section>
+<section>
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>A light never comes on.</b> The pin in the block must match the pin you plugged into. Stage 1 is a quick test.</li>
+    <li><b>Often no light comes on at all.</b> Check the numbers in <b>pick random</b>: 1 to 2 for two lights, 1 to 3 for three.</li>
+    <li><b>The lights get muddled in stage 3.</b> Wait for them to go off before you press again.</li>
+    <li><b>It goes on by itself.</b> <b>set guess to 0</b> is missing at the end, or it is outside the <b>if</b>.</li>
+    <li><b>A light stays on.</b> A <b>digital write pin</b> to 0 is missing for that pin.</li>
+    <li><b>A+B counts as A or B.</b> Press both at the same moment and let go together.</li>
+  </ul>
+</section>
+<section>
+  <h2>The code in words</h2>
+  <p>The middle of the game: the check at the end of a round.</p>
+  <pre>JavaScript:  if (guess == secret) {
+                 score += 1
+                 basic.showIcon(IconNames.Yes)
+             } else {
+                 basic.showIcon(IconNames.No)
+             }
+
+Python:      if guess == secret:
+                 score += 1
+                 basic.show_icon(IconNames.YES)
+             else:
+                 basic.show_icon(IconNames.NO)</pre>
+</section>
+<section>
+  <h2>V1 and V2</h2>
+  <p>The game is the same on both.</p>
+</section>
+<section class="teacher">
+  <h2>Teacher notes: lesson plan</h2>
+  <ul>
+    <li><b>Time:</b> about 90 minutes, in pairs. Stage 3 is a complete game, so it is a good place to stop for anyone who needs more time.</li>
+    <li><b>Ideas covered:</b> variables, random numbers, if and else, comparing, and chance.</li>
+    <li><b>Start (5 min):</b> play it without computers. Label three papers or small whiteboards <b>secret</b>, <b>guess</b> and <b>score</b>. Write a secret colour and turn it over before they guess. Then ask: what did we have to remember?</li>
+    <li><b>Stage 1 (10 min):</b> both lights blink before anyone moves on.</li>
+    <li><b>Stage 2 (15 min):</b> start with the broken version below.</li>
+    <li><b>Stage 3 (15 min):</b> let them play and swap players.</li>
+    <li><b>Stages 4a and 4b (30 min):</b> swap who holds the mouse at each stage.</li>
+    <li><b>Stage 5 and talk (15 min):</b> add up everyone's wins and rounds. With many rounds, the share of wins usually gets close to 1 in 3.</li>
+    <li><b>Check understanding:</b> What is <b>secret</b> for? What happens without <b>set guess to 0</b>? Can the same light win twice in a row?</li>
+    <li><b>Blocks:</b> the pictures are simplified drawings. Build the game once in MakeCode before the lesson.</li>
+  </ul>
+  <h3>The broken version (for stage 2)</h3>
+  <p>Before they meet <b>secret</b>, let them build this. It looks sensible but it is wrong on purpose.</p>
+  <figure class="example"><img src="../images/blocks/ex-guess-broken.en.svg" alt="A broken program: on button A pressed, if pick random 1 to 2 equals 1 write 1 to pin P0; if pick random 1 to 2 equals 2 write 1 to pin P1; pause 1000; write 0 to both pins"></figure>
+  <p>Ask them to press A many times. Sometimes both lights come on, sometimes neither (about 1 press in 4 each). Ask why. Each <b>pick random</b> rolls again, so the two questions are about different numbers. The fix is to roll once, store it, and read it twice.</p>
+</section>
+<nav class="seealso" aria-label="See also"><b>See also:</b> <a href="light-led.html">Light an LED</a> &middot; <a href="variables.html">Variables</a> &middot; <a href="if-else.html">If and else</a></nav>
+
+<p class="back"><a href="index.html#lessons">&larr; Back to the lessons</a></p>
+
+</main>
+
+<footer>Code online at <a href="https://makecode.microbit.org">makecode.microbit.org</a></footer>
+</body>
+</html>

@@ -11,3 +11,4 @@ These were written from documentation and memory. Check them in the editor (Sett
 - What each kit sensor (PIR, crash sensor) reads, and the PIR settle time.
 - That the Tinkercademy kit blocks are not needed for the lessons (the pages use the core pin blocks).
 - Pin facts for a V2 (pin 9 free, pin 12 reserved), from tech.microbit.org.
+- Guessing game: build it on a real board. Check that pressing A+B does not also run the A or B blocks, and that the three LED bricks light on pins 0, 1 and 2.

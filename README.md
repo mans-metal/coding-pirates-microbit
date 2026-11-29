@@ -49,7 +49,7 @@ Each language is a folder with the same pages, for example `en/show-icon.html` a
 
 - `index.html`: language picker
 - `en/index.html`, `da/index.html`: the introduction in English and Danish
-- `en/*.html`, `da/*.html`: the lessons and reference pages, one file per page and language (`show-icon`, `show-text`, `buttons`, `pins`, `light-led`, `variables`, `if-else`, `sensors`, `sound-movement`, `sprites`, and the `blocks` cheat sheet)
+- `en/*.html`, `da/*.html`: the lessons and reference pages, one file per page and language (`show-icon`, `show-text`, `buttons`, `pins`, `light-led`, `variables`, `if-else`, `sensors`, `sound-movement`, `sprites`, `guessing-game`, and the `blocks` cheat sheet)
 - `tools/blocks.py`: draws the block pictures in `images/blocks/`
 - `tests/`: automatic checks
 - `TODO.md`: things to check in real MakeCode
